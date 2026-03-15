@@ -1,0 +1,1747 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sequential Prompt Dashboard</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f3f8ff;
+            --bg-strong: #e8f1ff;
+            --card: #ffffff;
+            --card-soft: #f7fbff;
+            --line: rgba(28, 82, 163, 0.16);
+            --line-strong: rgba(28, 82, 163, 0.28);
+            --blue-050: #eef5ff;
+            --blue-100: #dcebff;
+            --blue-200: #b7d4ff;
+            --blue-400: #5a93f1;
+            --blue-500: #2f74dc;
+            --blue-600: #215fc0;
+            --blue-700: #163f82;
+            --ink: #12233f;
+            --muted: #5e7491;
+            --success: #1b7c62;
+            --success-bg: #eefbf6;
+            --danger: #bb3547;
+            --danger-bg: #fff1f4;
+            --warning: #ad6b1d;
+            --warning-bg: #fff6ea;
+            --shadow: 0 18px 46px rgba(20, 63, 128, 0.10);
+            --radius-xl: 28px;
+            --radius-lg: 22px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+            --mono: "SFMono-Regular", "Menlo", "Consolas", monospace;
+            --sans: "Avenir Next", "Segoe UI", sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--sans);
+            background:
+                radial-gradient(circle at top left, rgba(115, 171, 255, 0.18), transparent 34%),
+                linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+            color: var(--ink);
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            width: 100%;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            background: #fff;
+            color: var(--ink);
+            padding: 0.78rem 0.92rem;
+            transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: none;
+            border-color: var(--blue-500);
+            box-shadow: 0 0 0 4px rgba(47, 116, 220, 0.12);
+        }
+
+        textarea {
+            min-height: 8rem;
+            resize: vertical;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .page-shell {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 20px 56px;
+        }
+
+        .hero {
+            display: grid;
+            gap: 1.25rem;
+            grid-template-columns: minmax(0, 1.8fr) minmax(18rem, 1fr);
+            padding: 1.9rem;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--line);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(239, 247, 255, 0.96));
+            box-shadow: var(--shadow);
+        }
+
+        .eyebrow {
+            font-size: 0.78rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--blue-600);
+            font-weight: 700;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        p {
+            margin: 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4.2vw, 3.1rem);
+            line-height: 1.02;
+            letter-spacing: -0.04em;
+            margin-top: 0.35rem;
+        }
+
+        .hero-copy {
+            max-width: 40rem;
+            color: var(--muted);
+            margin-top: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .hero-meta {
+            display: grid;
+            gap: 0.85rem;
+            align-content: start;
+        }
+
+        .hero-meta-card {
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(47, 116, 220, 0.18);
+            background: linear-gradient(180deg, #ffffff 0%, #f5faff 100%);
+            padding: 1rem 1.1rem;
+        }
+
+        .hero-meta-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            margin-bottom: 0.42rem;
+        }
+
+        .hero-meta-value {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .dashboard-stack {
+            display: grid;
+            gap: 1.2rem;
+            margin-top: 1.35rem;
+        }
+
+        .panel {
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: var(--shadow);
+            padding: 1.35rem;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-kicker {
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--blue-600);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            margin-top: 0.35rem;
+            max-width: 44rem;
+        }
+
+        .input-grid {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+
+        .input-card {
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            background: linear-gradient(180deg, #ffffff 0%, var(--card-soft) 100%);
+            padding: 1rem;
+        }
+
+        .input-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .field-grid {
+            display: grid;
+            gap: 0.9rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        label span {
+            display: block;
+            margin-bottom: 0.45rem;
+        }
+
+        #pasteInput {
+            min-height: 20rem;
+            font-family: var(--mono);
+            font-size: 0.92rem;
+            line-height: 1.45;
+        }
+
+        .prompt-rows {
+            display: grid;
+            gap: 0.9rem;
+        }
+
+        .prompt-row {
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            background: #fff;
+            padding: 1rem;
+            transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+        }
+
+        .prompt-row:hover {
+            border-color: rgba(47, 116, 220, 0.24);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px rgba(22, 63, 130, 0.07);
+        }
+
+        .prompt-row-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .prompt-row-title {
+            font-size: 0.92rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .prompt-row-grid {
+            display: grid;
+            gap: 0.8rem;
+            grid-template-columns: 120px minmax(0, 160px) minmax(0, 1fr);
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 0.95rem;
+        }
+
+        .actions button,
+        .prompt-row-header button,
+        .detail-toggle {
+            width: auto;
+        }
+
+        .button-primary {
+            background: linear-gradient(180deg, var(--blue-500), var(--blue-600));
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 12px 24px rgba(47, 116, 220, 0.24);
+        }
+
+        .button-primary:hover {
+            transform: translateY(-1px);
+        }
+
+        .button-secondary {
+            background: #fff;
+            color: var(--blue-700);
+        }
+
+        .button-quiet {
+            background: #f7fbff;
+            color: var(--blue-700);
+        }
+
+        .button-quiet:hover,
+        .button-secondary:hover {
+            border-color: rgba(47, 116, 220, 0.28);
+        }
+
+        .message {
+            min-height: 1.5rem;
+            font-size: 0.92rem;
+        }
+
+        .message-error {
+            color: var(--danger);
+        }
+
+        .summary-grid {
+            display: grid;
+            gap: 0.85rem;
+            grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr));
+        }
+
+        .summary-card {
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--line);
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+            padding: 1rem 1.05rem;
+            min-height: 7.2rem;
+            transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(22, 63, 130, 0.08);
+        }
+
+        .summary-card-primary {
+            background: linear-gradient(135deg, rgba(47, 116, 220, 0.12), rgba(255, 255, 255, 0.96));
+            border-color: rgba(47, 116, 220, 0.22);
+        }
+
+        .summary-label {
+            font-size: 0.76rem;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-value {
+            font-size: clamp(1.25rem, 2vw, 1.95rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+        }
+
+        .summary-note {
+            margin-top: 0.42rem;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .summary-meta {
+            display: grid;
+            gap: 0.85rem;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+            margin-top: 0.85rem;
+        }
+
+        .meta-card {
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--line);
+            background: #fff;
+            padding: 0.9rem 1rem;
+        }
+
+        .meta-card-value {
+            font-weight: 700;
+            color: var(--ink);
+            overflow-wrap: anywhere;
+        }
+
+        .status-pill,
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.42rem 0.72rem;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            border: 1px solid transparent;
+            transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        .status-pill[data-status="IDLE"],
+        .status-pill[data-status="QUEUED"],
+        .execution-card[data-status="QUEUED"] .status-pill {
+            background: var(--blue-050, #eef5ff);
+            color: var(--blue-700);
+            border-color: rgba(47, 116, 220, 0.12);
+        }
+
+        .status-pill[data-status="RUNNING"],
+        .execution-card[data-status="RUNNING"] .status-pill {
+            background: rgba(47, 116, 220, 0.14);
+            color: var(--blue-700);
+            border-color: rgba(47, 116, 220, 0.24);
+            box-shadow: 0 0 0 3px rgba(47, 116, 220, 0.08);
+        }
+
+        .status-pill[data-status="SUCCEEDED"],
+        .execution-card[data-status="SUCCEEDED"] .status-pill {
+            background: var(--success-bg);
+            color: var(--success);
+            border-color: rgba(27, 124, 98, 0.22);
+        }
+
+        .status-pill[data-status="FAILED"],
+        .execution-card[data-status="FAILED"] .status-pill {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border-color: rgba(187, 53, 71, 0.24);
+        }
+
+        .status-pill[data-status="TIMED_OUT"],
+        .execution-card[data-status="TIMED_OUT"] .status-pill {
+            background: var(--warning-bg);
+            color: var(--warning);
+            border-color: rgba(173, 107, 29, 0.24);
+        }
+
+        .status-pill[data-status="SKIPPED"],
+        .execution-card[data-status="SKIPPED"] .status-pill {
+            background: #f4f7fb;
+            color: var(--muted);
+            border-color: rgba(94, 116, 145, 0.2);
+        }
+
+        .chip {
+            background: rgba(47, 116, 220, 0.08);
+            color: var(--blue-700);
+            border-color: rgba(47, 116, 220, 0.14);
+            font-weight: 600;
+        }
+
+        .live-dot {
+            width: 0.55rem;
+            height: 0.55rem;
+            border-radius: 999px;
+            background: currentColor;
+            opacity: 0.9;
+        }
+
+        .poll-state {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            color: var(--blue-600);
+            font-weight: 700;
+            font-size: 0.9rem;
+            min-height: 1.4rem;
+        }
+
+        .poll-state.is-live .live-dot,
+        .spotlight-card[data-status="RUNNING"] .live-dot,
+        .execution-card[data-status="RUNNING"] .live-dot {
+            animation: livePulse 1.4s ease-out infinite;
+        }
+
+        @keyframes livePulse {
+            0% {
+                transform: scale(0.9);
+                opacity: 0.85;
+            }
+            60% {
+                transform: scale(1.35);
+                opacity: 0.16;
+            }
+            100% {
+                transform: scale(1.35);
+                opacity: 0;
+            }
+        }
+
+        .spotlight-card {
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--line);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(241, 247, 255, 0.92));
+            padding: 1.2rem;
+            box-shadow: var(--shadow);
+            transition: border-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        .spotlight-card[data-status="RUNNING"] {
+            border-color: rgba(47, 116, 220, 0.28);
+            box-shadow: 0 18px 40px rgba(47, 116, 220, 0.14);
+        }
+
+        .spotlight-card[data-status="RUNNING"] .spotlight-frame {
+            animation: spotlightPulse 1.9s ease-in-out infinite;
+        }
+
+        @keyframes spotlightPulse {
+            0% {
+                box-shadow: inset 0 0 0 1px rgba(47, 116, 220, 0.08), 0 0 0 0 rgba(47, 116, 220, 0.10);
+            }
+            50% {
+                box-shadow: inset 0 0 0 1px rgba(47, 116, 220, 0.14), 0 0 0 10px rgba(47, 116, 220, 0);
+            }
+            100% {
+                box-shadow: inset 0 0 0 1px rgba(47, 116, 220, 0.08), 0 0 0 0 rgba(47, 116, 220, 0);
+            }
+        }
+
+        .spotlight-frame {
+            display: grid;
+            gap: 1rem;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(180deg, #ffffff, #f8fbff);
+            padding: 1rem;
+        }
+
+        .spotlight-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            align-items: start;
+        }
+
+        .spotlight-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .spotlight-subtitle {
+            margin-top: 0.38rem;
+            color: var(--muted);
+            max-width: 36rem;
+        }
+
+        .spotlight-grid {
+            display: grid;
+            gap: 0.85rem;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .spotlight-metric {
+            border-radius: var(--radius-md);
+            border: 1px solid var(--line);
+            background: #fff;
+            padding: 0.88rem 0.95rem;
+        }
+
+        .spotlight-metric-label {
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.11em;
+            color: var(--muted);
+            margin-bottom: 0.42rem;
+        }
+
+        .spotlight-metric-value {
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .spotlight-preview,
+        .spotlight-error {
+            border-radius: var(--radius-md);
+            padding: 0.95rem 1rem;
+            border: 1px solid var(--line);
+            background: #fff;
+        }
+
+        .spotlight-preview-title,
+        .spotlight-error-title {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            margin-bottom: 0.45rem;
+            font-weight: 700;
+        }
+
+        .spotlight-error {
+            background: linear-gradient(180deg, #fff9fb 0%, #fff2f5 100%);
+            border-color: rgba(187, 53, 71, 0.18);
+            color: var(--danger);
+        }
+
+        .execution-list {
+            display: grid;
+            gap: 0.9rem;
+        }
+
+        .execution-card {
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--line);
+            background: #fff;
+            padding: 1rem;
+            transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+        }
+
+        .execution-card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 26px rgba(22, 63, 130, 0.08);
+        }
+
+        .execution-card[data-status="RUNNING"] {
+            border-color: rgba(47, 116, 220, 0.26);
+            box-shadow: 0 14px 30px rgba(47, 116, 220, 0.12);
+        }
+
+        .execution-card[data-status="FAILED"],
+        .execution-card[data-status="TIMED_OUT"] {
+            border-color: rgba(187, 53, 71, 0.18);
+        }
+
+        .execution-card[data-status="SKIPPED"] {
+            opacity: 0.9;
+        }
+
+        .execution-card-head {
+            display: grid;
+            gap: 0.9rem;
+            grid-template-columns: auto minmax(0, 1fr) auto;
+            align-items: start;
+        }
+
+        .execution-order {
+            min-width: 4.5rem;
+            border-radius: 999px;
+            padding: 0.55rem 0.78rem;
+            background: linear-gradient(180deg, #eef5ff, #e1eeff);
+            color: var(--blue-700);
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .execution-meta {
+            display: grid;
+            gap: 0.58rem;
+        }
+
+        .execution-topline {
+            display: flex;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .execution-prompt {
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .execution-support {
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.45;
+        }
+
+        .preview-grid {
+            display: grid;
+            gap: 0.8rem;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+            margin-top: 0.95rem;
+        }
+
+        .preview-card,
+        .detail-meta,
+        .empty-state {
+            border-radius: var(--radius-md);
+            border: 1px solid var(--line);
+            background: #f9fbff;
+            padding: 0.88rem 0.95rem;
+        }
+
+        .preview-label,
+        .detail-meta-label {
+            display: block;
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.38rem;
+            font-weight: 700;
+        }
+
+        .preview-copy {
+            color: var(--ink);
+            line-height: 1.52;
+            overflow-wrap: anywhere;
+        }
+
+        .error-banner {
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(187, 53, 71, 0.18);
+            background: linear-gradient(180deg, #fff8fa 0%, #fff1f4 100%);
+            padding: 0.88rem 0.95rem;
+            color: var(--danger);
+        }
+
+        .error-banner-title {
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 0.38rem;
+        }
+
+        .detail-toggle {
+            background: #f7fbff;
+            color: var(--blue-700);
+            align-self: start;
+        }
+
+        .detail-shell {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            margin-top: 0;
+            transition: grid-template-rows 220ms ease, opacity 220ms ease, margin-top 220ms ease;
+        }
+
+        .execution-card[data-expanded="true"] .detail-shell {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            margin-top: 0.95rem;
+        }
+
+        .detail-inner {
+            overflow: hidden;
+        }
+
+        .detail-grid {
+            display: grid;
+            gap: 0.85rem;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+
+        .detail-block {
+            border-radius: var(--radius-md);
+            border: 1px solid var(--line);
+            background: #fbfdff;
+            padding: 0.9rem 0.95rem;
+        }
+
+        .detail-block h4 {
+            font-size: 0.82rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.52rem;
+        }
+
+        pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow: auto;
+            max-height: 24rem;
+            font-family: var(--mono);
+            font-size: 0.9rem;
+            line-height: 1.52;
+            color: #17345f;
+            background: linear-gradient(180deg, #f9fbff 0%, #f1f6ff 100%);
+            border-radius: 14px;
+            padding: 0.9rem;
+        }
+
+        .detail-meta {
+            display: grid;
+            gap: 0.8rem;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            margin-top: 0.85rem;
+        }
+
+        .detail-meta-value {
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 1.35rem;
+            color: var(--muted);
+        }
+
+        @media (max-width: 980px) {
+            .hero,
+            .input-grid,
+            .summary-grid,
+            .summary-meta,
+            .preview-grid,
+            .detail-grid,
+            .spotlight-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .execution-card-head {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-toggle {
+                justify-self: start;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .page-shell {
+                padding: 20px 14px 40px;
+            }
+
+            .hero,
+            .panel {
+                padding: 1rem;
+            }
+
+            .prompt-row-grid,
+            .detail-meta {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-shell">
+    <header class="hero">
+        <div>
+            <div class="eyebrow">Sequential Prompt Execution</div>
+            <h1>Workflow Dashboard</h1>
+            <p class="hero-copy">
+                Create a batch, review each prompt, then follow the execution path step by step as prompts move from queued to running to completed or failed.
+            </p>
+        </div>
+        <div class="hero-meta">
+            <article class="hero-meta-card">
+                <div class="hero-meta-label">Primary Defaults</div>
+                <div class="hero-meta-value">CODEX: gpt-5.4</div>
+                <div class="hero-meta-value">GEMINI: gemini-3.1-pro-preview</div>
+            </article>
+            <article class="hero-meta-card">
+                <div class="hero-meta-label">Execution Mode</div>
+                <div class="hero-meta-value">Sequential</div>
+            </article>
+        </div>
+    </header>
+
+    <main class="dashboard-stack">
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker">Input</div>
+                    <h2>Batch Setup</h2>
+                    <p class="section-subtitle">Use the manual editor or paste a structured batch block, then submit the same validated batch payload to the existing backend flow.</p>
+                </div>
+            </div>
+
+            <form id="batch-form">
+                <div class="field-grid">
+                    <label for="workingDirectory">
+                        <span>Working Directory</span>
+                        <input id="workingDirectory" name="workingDirectory" type="text" autocomplete="off" required>
+                    </label>
+                </div>
+
+                <div class="input-grid" style="margin-top: 1rem;">
+                    <section class="input-card">
+                        <h3>Paste and Parse</h3>
+                        <label for="pasteInput">
+                            <span>Structured Batch Text</span>
+                            <textarea id="pasteInput" name="pasteInput" spellcheck="false" placeholder="WORKING_DIRECTORY: /Users/camal/Documents/test&#10;EXECUTION_MODE: SEQUENTIAL&#10;ON_ERROR: STOP&#10;&#10;PROMPT_START&#10;ORDER: 1&#10;PROVIDER: CODEX&#10;MODEL: gpt-5.4&#10;PROMPT:&#10;Create a simple landing page with one centered Hello World button.&#10;PROMPT_END&#10;&#10;PROMPT_START&#10;ORDER: 2&#10;PROVIDER: GEMINI&#10;MODEL: gemini-3.1-pro-preview&#10;PROMPT:&#10;Improve the HTML structure and make spacing cleaner without changing the business goal.&#10;PROMPT_END"></textarea>
+                        </label>
+                        <div class="actions">
+                            <button id="parse" class="button-secondary" type="button">Parse Into Editor</button>
+                        </div>
+                        <div id="parseError" class="message message-error" aria-live="polite"></div>
+                    </section>
+
+                    <section class="input-card">
+                        <h3>Manual Prompt Editor</h3>
+                        <div id="promptRows" class="prompt-rows"></div>
+                        <div class="actions">
+                            <button id="addPrompt" class="button-secondary" type="button">Add Prompt</button>
+                            <button id="submit" class="button-primary" type="submit">Submit Batch</button>
+                        </div>
+                    </section>
+                </div>
+            </form>
+
+            <div id="error" class="message message-error" aria-live="polite"></div>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker">Batch Summary</div>
+                    <h2>Execution Overview</h2>
+                    <p class="section-subtitle">Track the whole batch, the active prompt, and failure state without scanning through raw output first.</p>
+                </div>
+                <div id="pollState" class="poll-state"></div>
+            </div>
+
+            <div class="summary-grid">
+                <article class="summary-card summary-card-primary">
+                    <div class="summary-label">Overall Status</div>
+                    <div id="summaryOverallStatus" class="summary-value">Idle</div>
+                    <div id="summaryOverallStatusPill" class="status-pill" data-status="IDLE">Idle</div>
+                    <div class="summary-note">Sequential batch workflow state</div>
+                </article>
+                <article class="summary-card">
+                    <div class="summary-label">Total Prompts</div>
+                    <div id="summaryTotalPrompts" class="summary-value">0</div>
+                    <div class="summary-note">Items in the current batch</div>
+                </article>
+                <article class="summary-card">
+                    <div class="summary-label">Completed</div>
+                    <div id="summaryCompletedCount" class="summary-value">0</div>
+                    <div class="summary-note">Succeeded items</div>
+                </article>
+                <article class="summary-card">
+                    <div class="summary-label">Failed</div>
+                    <div id="summaryFailedCount" class="summary-value">0</div>
+                    <div class="summary-note">Failed or timed out items</div>
+                </article>
+                <article class="summary-card">
+                    <div class="summary-label">Running Now</div>
+                    <div id="summaryRunningPrompt" class="summary-value">None</div>
+                    <div class="summary-note">Current executing order</div>
+                </article>
+            </div>
+
+            <div class="summary-meta">
+                <article class="meta-card">
+                    <div class="summary-label">Batch ID</div>
+                    <div id="summaryBatchId" class="meta-card-value">-</div>
+                </article>
+                <article class="meta-card">
+                    <div class="summary-label">Working Directory</div>
+                    <div id="summaryWorkingDirectory" class="meta-card-value">-</div>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker">Spotlight</div>
+                    <h2>Current Running Prompt</h2>
+                    <p class="section-subtitle">One place to see the prompt that is actively executing, or the prompt where execution stopped.</p>
+                </div>
+            </div>
+            <div id="runningSpotlight" class="spotlight-card" data-status="IDLE"></div>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker">Execution Flow</div>
+                    <h2>Ordered Prompt Timeline</h2>
+                    <p class="section-subtitle">Follow prompts in order, expand details only when needed, and keep large outputs readable.</p>
+                </div>
+            </div>
+            <div id="itemResults" class="execution-list"></div>
+        </section>
+    </main>
+</div>
+
+<script>
+    const PROVIDER_DEFAULT_MODELS = {
+        CODEX: "gpt-5.4",
+        GEMINI: "gemini-3.1-pro-preview"
+    };
+
+    const STATUS_LABELS = {
+        IDLE: "Idle",
+        QUEUED: "Queued",
+        RUNNING: "Running",
+        SUCCEEDED: "Succeeded",
+        FAILED: "Failed",
+        TIMED_OUT: "Timed Out",
+        SKIPPED: "Skipped"
+    };
+
+    const form = document.getElementById("batch-form");
+    const addPromptButton = document.getElementById("addPrompt");
+    const submitButton = document.getElementById("submit");
+    const parseButton = document.getElementById("parse");
+    const workingDirectoryInput = document.getElementById("workingDirectory");
+    const pasteInput = document.getElementById("pasteInput");
+    const promptRowsNode = document.getElementById("promptRows");
+    const errorNode = document.getElementById("error");
+    const parseErrorNode = document.getElementById("parseError");
+    const pollStateNode = document.getElementById("pollState");
+    const summaryOverallStatusNode = document.getElementById("summaryOverallStatus");
+    const summaryOverallStatusPillNode = document.getElementById("summaryOverallStatusPill");
+    const summaryTotalPromptsNode = document.getElementById("summaryTotalPrompts");
+    const summaryCompletedCountNode = document.getElementById("summaryCompletedCount");
+    const summaryFailedCountNode = document.getElementById("summaryFailedCount");
+    const summaryRunningPromptNode = document.getElementById("summaryRunningPrompt");
+    const summaryBatchIdNode = document.getElementById("summaryBatchId");
+    const summaryWorkingDirectoryNode = document.getElementById("summaryWorkingDirectory");
+    const runningSpotlightNode = document.getElementById("runningSpotlight");
+    const itemResultsNode = document.getElementById("itemResults");
+
+    let pollTimer = null;
+    let latestBatchSnapshot = null;
+    let lastSubmittedPrompts = [];
+    let expandedPromptOrders = new Set();
+
+    function stopPolling() {
+        if (pollTimer !== null) {
+            clearInterval(pollTimer);
+            pollTimer = null;
+        }
+    }
+
+    function setLoading(loading) {
+        submitButton.disabled = loading;
+        addPromptButton.disabled = loading;
+        parseButton.disabled = loading;
+        submitButton.textContent = loading ? "Submitting..." : "Submit Batch";
+    }
+
+    function formatApiError(data) {
+        const validationErrors = Array.isArray(data.validationErrors)
+                ? data.validationErrors.map(item => item.field + ": " + item.message)
+                : [];
+        return [data.message, ...validationErrors].filter(Boolean).join(" | ") || "Request failed.";
+    }
+
+    async function readJson(response) {
+        const text = await response.text();
+        return text ? JSON.parse(text) : {};
+    }
+
+    function isTerminalStatus(status) {
+        return status === "SUCCEEDED" || status === "FAILED" || status === "TIMED_OUT";
+    }
+
+    function clearParseError() {
+        parseErrorNode.textContent = "";
+    }
+
+    function setParseError(message) {
+        parseErrorNode.textContent = message;
+    }
+
+    function setUiError(message) {
+        errorNode.textContent = message;
+    }
+
+    function clearUiError() {
+        errorNode.textContent = "";
+    }
+
+    function updateRowTitles() {
+        const rows = promptRowsNode.querySelectorAll(".prompt-row");
+        rows.forEach((row, index) => {
+            row.querySelector(".prompt-row-title").textContent = "Prompt " + (index + 1);
+        });
+    }
+
+    function applyProviderDefaultModel(row, force) {
+        const providerInput = row.querySelector('[data-role="provider"]');
+        const modelInput = row.querySelector('[data-role="model"]');
+        if (force || modelInput.value.trim() === "") {
+            modelInput.value = PROVIDER_DEFAULT_MODELS[providerInput.value] || "";
+        }
+    }
+
+    function addPromptRow(orderValue, providerValue, modelValue, promptValue) {
+        const row = document.createElement("div");
+        row.className = "prompt-row";
+        row.innerHTML = `
+            <div class="prompt-row-header">
+                <strong class="prompt-row-title"></strong>
+                <button class="button-quiet" type="button" data-role="remove-prompt">Remove</button>
+            </div>
+            <div class="prompt-row-grid">
+                <label>
+                    <span>Order</span>
+                    <input data-role="order" type="number" min="1" required>
+                </label>
+                <label>
+                    <span>Provider</span>
+                    <select data-role="provider" required>
+                        <option value="CODEX">CODEX</option>
+                        <option value="GEMINI">GEMINI</option>
+                    </select>
+                </label>
+                <label>
+                    <span>Model</span>
+                    <input data-role="model" type="text" autocomplete="off">
+                </label>
+            </div>
+            <label style="margin-top: 0.8rem;">
+                <span>Prompt</span>
+                <textarea data-role="prompt" required></textarea>
+            </label>
+        `;
+        row.querySelector('[data-role="order"]').value = orderValue;
+        row.querySelector('[data-role="provider"]').value = providerValue;
+        row.querySelector('[data-role="model"]').value = modelValue;
+        row.querySelector('[data-role="prompt"]').value = promptValue;
+        promptRowsNode.appendChild(row);
+        applyProviderDefaultModel(row, row.querySelector('[data-role="model"]').value.trim() === "");
+        updateRowTitles();
+    }
+
+    function clearPromptRows() {
+        promptRowsNode.replaceChildren();
+    }
+
+    function replacePromptRows(prompts) {
+        clearPromptRows();
+        prompts.forEach(prompt => {
+            addPromptRow(String(prompt.order), prompt.provider, prompt.model, prompt.prompt);
+        });
+        ensureAtLeastOnePromptRow();
+    }
+
+    function ensureAtLeastOnePromptRow() {
+        if (promptRowsNode.querySelectorAll(".prompt-row").length === 0) {
+            addPromptRow("1", "CODEX", "", "");
+        }
+    }
+
+    function normalizeNewlines(text) {
+        return text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+    }
+
+    function parseHeaderLine(lines, index, key) {
+        const line = lines[index];
+        const prefix = key + ":";
+        if (typeof line !== "string" || !line.startsWith(prefix)) {
+            throw new Error(key + " is required.");
+        }
+        const value = line.slice(prefix.length).trim();
+        if (value === "") {
+            throw new Error(key + " must not be blank.");
+        }
+        return value;
+    }
+
+    function parsePositiveOrder(value) {
+        if (!/^\d+$/.test(value)) {
+            throw new Error("ORDER must be a positive integer.");
+        }
+        const order = Number(value);
+        if (order <= 0) {
+            throw new Error("ORDER must be a positive integer.");
+        }
+        return order;
+    }
+
+    function parseStructuredBatchText(text) {
+        const normalized = normalizeNewlines(text);
+        const lines = normalized.split("\n");
+        if (lines.length < 3) {
+            throw new Error("Structured batch text is incomplete.");
+        }
+
+        const workingDirectory = parseHeaderLine(lines, 0, "WORKING_DIRECTORY");
+        const executionMode = parseHeaderLine(lines, 1, "EXECUTION_MODE");
+        const onError = parseHeaderLine(lines, 2, "ON_ERROR");
+
+        if (executionMode !== "SEQUENTIAL") {
+            throw new Error("EXECUTION_MODE must be SEQUENTIAL.");
+        }
+        if (onError !== "STOP") {
+            throw new Error("ON_ERROR must be STOP.");
+        }
+
+        let index = 3;
+        while (index < lines.length && lines[index].trim() === "") {
+            index += 1;
+        }
+
+        const prompts = [];
+        const usedOrders = new Set();
+
+        while (index < lines.length) {
+            if (lines[index] !== "PROMPT_START") {
+                throw new Error("Expected PROMPT_START.");
+            }
+            index += 1;
+
+            const orderValue = parseHeaderLine(lines, index, "ORDER");
+            const order = parsePositiveOrder(orderValue);
+            if (usedOrders.has(order)) {
+                throw new Error("Duplicate ORDER values are not allowed.");
+            }
+            usedOrders.add(order);
+            index += 1;
+
+            const provider = parseHeaderLine(lines, index, "PROVIDER");
+            if (provider !== "CODEX" && provider !== "GEMINI") {
+                throw new Error("PROVIDER must be CODEX or GEMINI.");
+            }
+            index += 1;
+
+            const model = parseHeaderLine(lines, index, "MODEL");
+            if (model === "") {
+                throw new Error("MODEL must not be blank.");
+            }
+            index += 1;
+
+            if (lines[index] !== "PROMPT:") {
+                throw new Error("PROMPT: is required.");
+            }
+            index += 1;
+
+            const promptLines = [];
+            while (index < lines.length && lines[index] !== "PROMPT_END") {
+                promptLines.push(lines[index]);
+                index += 1;
+            }
+
+            if (index >= lines.length) {
+                throw new Error("PROMPT_END is required.");
+            }
+
+            const prompt = promptLines.join("\n");
+            if (prompt.trim() === "") {
+                throw new Error("PROMPT must not be blank.");
+            }
+
+            prompts.push({
+                order: order,
+                provider: provider,
+                model: model,
+                prompt: prompt
+            });
+
+            index += 1;
+            while (index < lines.length && lines[index].trim() === "") {
+                index += 1;
+            }
+        }
+
+        if (prompts.length === 0) {
+            throw new Error("At least one PROMPT_START block is required.");
+        }
+
+        return {
+            workingDirectory: workingDirectory,
+            prompts: prompts
+        };
+    }
+
+    function formatStatus(status) {
+        return STATUS_LABELS[status] || status || "Idle";
+    }
+
+    function formatPromptPreview(prompt) {
+        const compact = prompt.replace(/\s+/g, " ").trim();
+        return compact.length > 180 ? compact.slice(0, 177) + "..." : compact;
+    }
+
+    function formatOutputPreview(output) {
+        const compact = output.replace(/\s+/g, " ").trim();
+        if (compact === "") {
+            return "No output captured yet.";
+        }
+        return compact.length > 220 ? compact.slice(0, 217) + "..." : compact;
+    }
+
+    function buildDraftItemResults(prompts) {
+        return prompts
+                .slice()
+                .sort((left, right) => left.order - right.order)
+                .map(prompt => ({
+                    order: prompt.order,
+                    provider: prompt.provider,
+                    model: prompt.model || (PROVIDER_DEFAULT_MODELS[prompt.provider] || ""),
+                    prompt: prompt.prompt,
+                    status: "QUEUED",
+                    output: "",
+                    exitCode: null,
+                    timedOut: false,
+                    truncated: false,
+                    errorCode: null,
+                    errorMessage: null
+                }));
+    }
+
+    function mergeItemResults(itemResults) {
+        const serverItems = Array.isArray(itemResults) ? itemResults.slice() : [];
+        const serverByOrder = new Map(serverItems.map(item => [item.order, item]));
+        const merged = buildDraftItemResults(lastSubmittedPrompts).map(item => {
+            const serverItem = serverByOrder.get(item.order);
+            return serverItem ? { ...item, ...serverItem } : item;
+        });
+        const mergedOrders = new Set(merged.map(item => item.order));
+
+        serverItems.forEach(item => {
+            if (!mergedOrders.has(item.order)) {
+                merged.push(item);
+            }
+        });
+
+        return merged.sort((left, right) => left.order - right.order);
+    }
+
+    function deriveBatchMetrics(overallStatus, itemResults) {
+        const items = Array.isArray(itemResults) ? itemResults : [];
+        const runningItem = items.find(item => item.status === "RUNNING") || null;
+        const firstFailedItem = items.find(item => item.status === "FAILED" || item.status === "TIMED_OUT") || null;
+        const lastSucceededItem = items.filter(item => item.status === "SUCCEEDED").slice(-1)[0] || null;
+        const spotlightItem = runningItem
+                || ((overallStatus === "FAILED" || overallStatus === "TIMED_OUT") ? firstFailedItem : null)
+                || (overallStatus === "SUCCEEDED" ? lastSucceededItem : null);
+
+        return {
+            totalPrompts: items.length,
+            completedCount: items.filter(item => item.status === "SUCCEEDED").length,
+            failedCount: items.filter(item => item.status === "FAILED" || item.status === "TIMED_OUT").length,
+            runningItem: runningItem,
+            spotlightItem: spotlightItem
+        };
+    }
+
+    function renderPollState(overallStatus) {
+        if (overallStatus === "RUNNING" || overallStatus === "QUEUED") {
+            pollStateNode.className = "poll-state is-live";
+            pollStateNode.innerHTML = '<span class="live-dot"></span><span>Live polling</span>';
+            return;
+        }
+        if (latestBatchSnapshot && latestBatchSnapshot.batchId) {
+            pollStateNode.className = "poll-state";
+            pollStateNode.textContent = "Polling paused";
+            return;
+        }
+        pollStateNode.className = "poll-state";
+        pollStateNode.textContent = "";
+    }
+
+    function renderBatchSummary(snapshot, metrics) {
+        const overallStatus = snapshot.overallStatus || "IDLE";
+        summaryOverallStatusNode.textContent = formatStatus(overallStatus);
+        summaryOverallStatusPillNode.dataset.status = overallStatus;
+        summaryOverallStatusPillNode.textContent = formatStatus(overallStatus);
+        summaryTotalPromptsNode.textContent = String(metrics.totalPrompts);
+        summaryCompletedCountNode.textContent = String(metrics.completedCount);
+        summaryFailedCountNode.textContent = String(metrics.failedCount);
+        summaryRunningPromptNode.textContent = metrics.runningItem ? "Order " + metrics.runningItem.order : "None";
+        summaryBatchIdNode.textContent = snapshot.batchId || "-";
+        summaryWorkingDirectoryNode.textContent = snapshot.workingDirectory || "-";
+        renderPollState(overallStatus);
+    }
+
+    function renderRunningSpotlight(snapshot, metrics) {
+        const overallStatus = snapshot.overallStatus || "IDLE";
+        const item = metrics.spotlightItem;
+        runningSpotlightNode.dataset.status = item ? item.status : overallStatus;
+
+        if (!item) {
+            runningSpotlightNode.innerHTML = `
+                <div class="spotlight-frame">
+                    <div class="spotlight-top">
+                        <div>
+                            <div class="section-kicker">No Active Prompt</div>
+                            <div class="spotlight-title">Waiting for a batch to start</div>
+                            <p class="spotlight-subtitle">Submit a batch to see the currently executing prompt, exact failure details, and output previews here.</p>
+                        </div>
+                        <div class="status-pill" data-status="${overallStatus}">${formatStatus(overallStatus)}</div>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        const title = item.status === "RUNNING"
+                ? "Currently executing order " + item.order
+                : item.status === "FAILED" || item.status === "TIMED_OUT"
+                        ? "Execution stopped at order " + item.order
+                        : "Last completed order " + item.order;
+        const subtitle = item.status === "RUNNING"
+                ? "This prompt is active now. Watch the provider, model, output preview, and state change without leaving the dashboard."
+                : item.status === "FAILED" || item.status === "TIMED_OUT"
+                        ? "This is the prompt where the batch stopped. The exact backend error remains visible below."
+                        : "The batch finished successfully. This is the last completed prompt in the ordered sequence.";
+        const runningPill = item.status === "RUNNING"
+                ? '<span class="live-dot"></span>'
+                : "";
+        const errorMarkup = item.errorMessage
+                ? `
+                    <div class="spotlight-error">
+                        <div class="spotlight-error-title">Exact Error</div>
+                        <div>${escapeHtml(item.errorMessage)}</div>
+                    </div>
+                `
+                : "";
+
+        runningSpotlightNode.innerHTML = `
+            <div class="spotlight-frame">
+                <div class="spotlight-top">
+                    <div>
+                        <div class="section-kicker">Prompt Spotlight</div>
+                        <div class="spotlight-title">${escapeHtml(title)}</div>
+                        <p class="spotlight-subtitle">${escapeHtml(subtitle)}</p>
+                    </div>
+                    <div class="status-pill" data-status="${item.status}">${runningPill}${escapeHtml(formatStatus(item.status))}</div>
+                </div>
+                <div class="spotlight-grid">
+                    <article class="spotlight-metric">
+                        <div class="spotlight-metric-label">Provider</div>
+                        <div class="spotlight-metric-value">${escapeHtml(item.provider || "-")}</div>
+                    </article>
+                    <article class="spotlight-metric">
+                        <div class="spotlight-metric-label">Model</div>
+                        <div class="spotlight-metric-value">${escapeHtml(item.model || "-")}</div>
+                    </article>
+                    <article class="spotlight-metric">
+                        <div class="spotlight-metric-label">Order</div>
+                        <div class="spotlight-metric-value">${escapeHtml(String(item.order))}</div>
+                    </article>
+                </div>
+                <div class="spotlight-preview">
+                    <div class="spotlight-preview-title">Prompt Preview</div>
+                    <div>${escapeHtml(formatPromptPreview(item.prompt || ""))}</div>
+                </div>
+                <div class="spotlight-preview">
+                    <div class="spotlight-preview-title">Output Preview</div>
+                    <div>${escapeHtml(formatOutputPreview(item.output || ""))}</div>
+                </div>
+                ${errorMarkup}
+            </div>
+        `;
+    }
+
+    function buildStatusSupportCopy(item) {
+        if (item.status === "RUNNING") {
+            return "This prompt is executing now.";
+        }
+        if (item.status === "SUCCEEDED") {
+            return "Completed successfully.";
+        }
+        if (item.status === "FAILED") {
+            return "Execution failed and the batch stopped.";
+        }
+        if (item.status === "TIMED_OUT") {
+            return "Execution timed out and the batch stopped.";
+        }
+        if (item.status === "SKIPPED") {
+            return "Not executed because a previous prompt failed.";
+        }
+        return "Waiting for its turn in the sequence.";
+    }
+
+    function escapeHtml(value) {
+        return String(value)
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&#39;");
+    }
+
+    function renderExecutionList(snapshot, metrics) {
+        const items = snapshot.itemResults || [];
+        itemResultsNode.replaceChildren();
+
+        if (items.length === 0) {
+            const emptyNode = document.createElement("div");
+            emptyNode.className = "empty-state";
+            emptyNode.textContent = "No batch submitted yet. Build a prompt list above and submit to start tracking execution.";
+            itemResultsNode.appendChild(emptyNode);
+            return;
+        }
+
+        const runningOrder = metrics.runningItem ? metrics.runningItem.order : null;
+
+        items.forEach(item => {
+            const card = document.createElement("article");
+            const isExpanded = expandedPromptOrders.has(item.order);
+            card.className = "execution-card";
+            card.dataset.status = item.status;
+            card.dataset.expanded = isExpanded ? "true" : "false";
+
+            const errorMarkup = item.errorMessage
+                    ? `
+                        <div class="error-banner">
+                            <div class="error-banner-title">Exact Error</div>
+                            <div>${escapeHtml(item.errorMessage)}</div>
+                        </div>
+                    `
+                    : `
+                        <div class="preview-card">
+                            <span class="preview-label">Execution Note</span>
+                            <div class="preview-copy">${escapeHtml(buildStatusSupportCopy(item))}</div>
+                        </div>
+                    `;
+
+            card.innerHTML = `
+                <div class="execution-card-head">
+                    <div class="execution-order">Order ${escapeHtml(String(item.order))}</div>
+                    <div class="execution-meta">
+                        <div class="execution-topline">
+                            <span class="status-pill" data-status="${item.status}">${item.status === "RUNNING" ? '<span class="live-dot"></span>' : ""}${escapeHtml(formatStatus(item.status))}</span>
+                            <span class="chip">${escapeHtml(item.provider || "-")}</span>
+                            <span class="chip">${escapeHtml(item.model || "-")}</span>
+                        </div>
+                        <div class="execution-prompt">${escapeHtml(formatPromptPreview(item.prompt || ""))}</div>
+                        <div class="execution-support">${escapeHtml(buildStatusSupportCopy(item))}</div>
+                    </div>
+                    <button class="detail-toggle" type="button" data-action="toggle-details" data-order="${item.order}" aria-expanded="${String(isExpanded)}">${isExpanded ? "Hide details" : "Show details"}</button>
+                </div>
+                <div class="preview-grid">
+                    <div class="preview-card">
+                        <span class="preview-label">Output Preview</span>
+                        <div class="preview-copy">${escapeHtml(formatOutputPreview(item.output || ""))}</div>
+                    </div>
+                    ${errorMarkup}
+                </div>
+                <div class="detail-shell">
+                    <div class="detail-inner">
+                        <div class="detail-grid">
+                            <section class="detail-block">
+                                <h4>Prompt</h4>
+                                <pre>${escapeHtml(item.prompt || "")}</pre>
+                            </section>
+                            <section class="detail-block">
+                                <h4>Output</h4>
+                                <pre>${escapeHtml(item.output || "")}</pre>
+                            </section>
+                        </div>
+                        <div class="detail-meta">
+                            <article>
+                                <span class="detail-meta-label">Status</span>
+                                <div class="detail-meta-value">${escapeHtml(formatStatus(item.status))}</div>
+                            </article>
+                            <article>
+                                <span class="detail-meta-label">Exit Code</span>
+                                <div class="detail-meta-value">${item.exitCode === null || item.exitCode === undefined ? "-" : escapeHtml(String(item.exitCode))}</div>
+                            </article>
+                            <article>
+                                <span class="detail-meta-label">Timed Out</span>
+                                <div class="detail-meta-value">${escapeHtml(String(Boolean(item.timedOut)))}</div>
+                            </article>
+                            <article>
+                                <span class="detail-meta-label">Truncated</span>
+                                <div class="detail-meta-value">${escapeHtml(String(Boolean(item.truncated)))}</div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            if (runningOrder !== null && item.order === runningOrder) {
+                card.dataset.active = "true";
+            }
+
+            itemResultsNode.appendChild(card);
+        });
+    }
+
+    function renderBatchDashboard(batchData) {
+        const normalizedSnapshot = {
+            batchId: batchData.batchId || null,
+            overallStatus: batchData.overallStatus || "IDLE",
+            workingDirectory: batchData.workingDirectory || "",
+            itemResults: mergeItemResults(batchData.itemResults)
+        };
+
+        latestBatchSnapshot = normalizedSnapshot;
+        const metrics = deriveBatchMetrics(normalizedSnapshot.overallStatus, normalizedSnapshot.itemResults);
+        renderBatchSummary(normalizedSnapshot, metrics);
+        renderRunningSpotlight(normalizedSnapshot, metrics);
+        renderExecutionList(normalizedSnapshot, metrics);
+    }
+
+    async function pollBatch(batchId) {
+        try {
+            const response = await fetch("/api/gemini/batches/" + encodeURIComponent(batchId));
+            const data = await readJson(response);
+            if (!response.ok) {
+                stopPolling();
+                setUiError(formatApiError(data));
+                return;
+            }
+            clearUiError();
+            renderBatchDashboard(data);
+            if (isTerminalStatus(data.overallStatus)) {
+                stopPolling();
+            }
+        } catch (error) {
+            stopPolling();
+            setUiError(error instanceof Error ? error.message : "Unable to poll batch.");
+        }
+    }
+
+    function buildRequestBody() {
+        const prompts = Array.from(promptRowsNode.querySelectorAll(".prompt-row")).map(row => {
+            const orderInput = row.querySelector('[data-role="order"]');
+            const providerInput = row.querySelector('[data-role="provider"]');
+            const modelInput = row.querySelector('[data-role="model"]');
+            const promptInput = row.querySelector('[data-role="prompt"]');
+            const rawOrder = orderInput.value.trim();
+            const rawModel = modelInput.value.trim();
+            return {
+                order: rawOrder === "" ? null : Number(rawOrder),
+                provider: providerInput.value,
+                model: rawModel === "" ? null : rawModel,
+                prompt: promptInput.value
+            };
+        });
+
+        return {
+            workingDirectory: workingDirectoryInput.value,
+            prompts: prompts
+        };
+    }
+
+    parseButton.addEventListener("click", () => {
+        clearParseError();
+        try {
+            const parsed = parseStructuredBatchText(pasteInput.value);
+            workingDirectoryInput.value = parsed.workingDirectory;
+            replacePromptRows(parsed.prompts);
+        } catch (error) {
+            setParseError(error instanceof Error ? error.message : "Unable to parse structured batch text.");
+        }
+    });
+
+    addPromptButton.addEventListener("click", () => {
+        addPromptRow(
+            String(promptRowsNode.querySelectorAll(".prompt-row").length + 1),
+            "CODEX",
+            "",
+            ""
+        );
+    });
+
+    promptRowsNode.addEventListener("change", event => {
+        const target = event.target;
+        if (!(target instanceof HTMLElement) || target.dataset.role !== "provider") {
+            return;
+        }
+        const row = target.closest(".prompt-row");
+        if (row) {
+            applyProviderDefaultModel(row, false);
+        }
+    });
+
+    promptRowsNode.addEventListener("click", event => {
+        const target = event.target;
+        if (!(target instanceof HTMLElement) || target.dataset.role !== "remove-prompt") {
+            return;
+        }
+        const row = target.closest(".prompt-row");
+        if (row) {
+            row.remove();
+            ensureAtLeastOnePromptRow();
+            updateRowTitles();
+        }
+    });
+
+    itemResultsNode.addEventListener("click", event => {
+        const target = event.target;
+        if (!(target instanceof HTMLElement) || target.dataset.action !== "toggle-details") {
+            return;
+        }
+        const order = Number(target.dataset.order);
+        if (expandedPromptOrders.has(order)) {
+            expandedPromptOrders.delete(order);
+        } else {
+            expandedPromptOrders.add(order);
+        }
+        if (latestBatchSnapshot) {
+            renderBatchDashboard(latestBatchSnapshot);
+        }
+    });
+
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+        stopPolling();
+        clearUiError();
+        clearParseError();
+        expandedPromptOrders = new Set();
+        setLoading(true);
+
+        const requestBody = buildRequestBody();
+        lastSubmittedPrompts = requestBody.prompts.slice().sort((left, right) => (left.order || 0) - (right.order || 0));
+
+        try {
+            const response = await fetch("/api/gemini/batches", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(requestBody)
+            });
+            const data = await readJson(response);
+            if (!response.ok) {
+                setUiError(formatApiError(data));
+                return;
+            }
+
+            renderBatchDashboard({
+                batchId: data.batchId,
+                overallStatus: data.overallStatus,
+                workingDirectory: data.workingDirectory,
+                itemResults: buildDraftItemResults(lastSubmittedPrompts)
+            });
+
+            await pollBatch(data.batchId);
+            if (!isTerminalStatus(latestBatchSnapshot ? latestBatchSnapshot.overallStatus : data.overallStatus)) {
+                pollTimer = window.setInterval(() => {
+                    void pollBatch(data.batchId);
+                }, 1000);
+            }
+        } catch (error) {
+            setUiError(error instanceof Error ? error.message : "Unable to submit batch.");
+        } finally {
+            setLoading(false);
+        }
+    });
+
+    ensureAtLeastOnePromptRow();
+    renderBatchDashboard({
+        batchId: null,
+        overallStatus: "IDLE",
+        workingDirectory: "",
+        itemResults: []
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.camal.terminalpromptmoderator.service.GeminiExecutionPropertiesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-03-15T17:30:29" hostname="CamaltekiMacBook-Pro.local" time="0.004">
+  <properties/>
+  <testcase name="defaultModelIsGemini3FlashPreview()" classname="com.camal.terminalpromptmoderator.service.GeminiExecutionPropertiesTest" time="0.001"/>
+  <testcase name="autoGemini3IsRejected()" classname="com.camal.terminalpromptmoderator.service.GeminiExecutionPropertiesTest" time="0.002"/>
+  <testcase name="configuredModelOverrideWorks()" classname="com.camal.terminalpromptmoderator.service.GeminiExecutionPropertiesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

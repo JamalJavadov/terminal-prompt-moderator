@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.camal.terminalpromptmoderator.service.TerminalSessionServiceTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-03-15T17:30:29" hostname="CamaltekiMacBook-Pro.local" time="0.171">
+  <properties/>
+  <testcase name="runningExecutionStatusIncludesModelAndTimestamps()" classname="com.camal.terminalpromptmoderator.service.TerminalSessionServiceTest" time="0.002"/>
+  <testcase name="configuredModelOverrideIsUsed()" classname="com.camal.terminalpromptmoderator.service.TerminalSessionServiceTest" time="0.001"/>
+  <testcase name="timeoutPathIsHandled()" classname="com.camal.terminalpromptmoderator.service.TerminalSessionServiceTest" time="0.113"/>
+  <testcase name="existingAbsoluteDirectoryIsAcceptedWithoutRestriction()" classname="com.camal.terminalpromptmoderator.service.TerminalSessionServiceTest" time="0.001"/>
+  <testcase name="executionCreationSucceedsForValidDirectory()" classname="com.camal.terminalpromptmoderator.service.TerminalSessionServiceTest" time="0.002"/>
+  <testcase name="missingDirectoryIsRejected()" classname="com.camal.terminalpromptmoderator.service.TerminalSessionServiceTest" time="0.0"/>
+  <testcase name="exitZeroReturnsFullStdoutEvenWhenOutputIsNotJson()" classname="com.camal.terminalpromptmoderator.service.TerminalSessionServiceTest" time="0.016"/>
+  <testcase name="normalizedDirectoryWithinAllowedRootIsAccepted()" classname="com.camal.terminalpromptmoderator.service.TerminalSessionServiceTest" time="0.001"/>
+  <testcase name="unknownExecutionReturnsNotFound()" classname="com.camal.terminalpromptmoderator.service.TerminalSessionServiceTest" time="0.001"/>
+  <testcase name="filePathIsRejected()" classname="com.camal.terminalpromptmoderator.service.TerminalSessionServiceTest" time="0.001"/>
+  <testcase name="nonZeroExitMarksExecutionFailedAndPreservesOutput()" classname="com.camal.terminalpromptmoderator.service.TerminalSessionServiceTest" time="0.012"/>
+  <testcase name="relativePathIsRejected()" classname="com.camal.terminalpromptmoderator.service.TerminalSessionServiceTest" time="0.001"/>
+  <testcase name="outputIsTruncatedWhenConfiguredLimitIsExceeded()" classname="com.camal.terminalpromptmoderator.service.TerminalSessionServiceTest" time="0.017"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

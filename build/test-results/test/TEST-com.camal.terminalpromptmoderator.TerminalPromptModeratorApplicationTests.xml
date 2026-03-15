@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.camal.terminalpromptmoderator.TerminalPromptModeratorApplicationTests" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-03-15T17:30:28" hostname="CamaltekiMacBook-Pro.local" time="0.315">
+  <properties/>
+  <testcase name="providerDefaultModelsAreConfigured()" classname="com.camal.terminalpromptmoderator.TerminalPromptModeratorApplicationTests" time="0.312"/>
+  <testcase name="defaultExecutionModelIsConfigured()" classname="com.camal.terminalpromptmoderator.TerminalPromptModeratorApplicationTests" time="0.001"/>
+  <testcase name="contextLoads()" classname="com.camal.terminalpromptmoderator.TerminalPromptModeratorApplicationTests" time="0.001"/>
+  <system-out><![CDATA[21:30:28.378 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.camal.terminalpromptmoderator.TerminalPromptModeratorApplicationTests]: TerminalPromptModeratorApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+21:30:28.408 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.camal.terminalpromptmoderator.TerminalPromptModeratorApplication for test class com.camal.terminalpromptmoderator.TerminalPromptModeratorApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2026-03-15T21:30:28.506+04:00  INFO 38464 --- [    Test worker] .TerminalPromptModeratorApplicationTests : Starting TerminalPromptModeratorApplicationTests using Java 21.0.9 with PID 38464 (started by camal in /Users/camal/Documents/programming/projects/java projects/terminal-prompt-moderator)
+2026-03-15T21:30:28.507+04:00  INFO 38464 --- [    Test worker] .TerminalPromptModeratorApplicationTests : No active profile set, falling back to 1 default profile: "default"
+2026-03-15T21:30:28.808+04:00  INFO 38464 --- [    Test worker] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-03-15T21:30:28.884+04:00  INFO 38464 --- [    Test worker] .TerminalPromptModeratorApplicationTests : Started TerminalPromptModeratorApplicationTests in 0.44 seconds (process running for 0.791)
+]]></system-out>
+  <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (/Users/camal/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.14.13/979ce25f7d3096a2e82214ba7dc972a05ce7a171/byte-buddy-agent-1.14.13.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

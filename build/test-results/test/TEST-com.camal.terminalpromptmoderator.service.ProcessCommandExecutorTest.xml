@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.camal.terminalpromptmoderator.service.ProcessCommandExecutorTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-03-15T17:30:29" hostname="CamaltekiMacBook-Pro.local" time="0.117">
+  <properties/>
+  <testcase name="outputTruncationPathIsHandled()" classname="com.camal.terminalpromptmoderator.service.ProcessCommandExecutorTest" time="0.007"/>
+  <testcase name="timeoutPathIsHandled()" classname="com.camal.terminalpromptmoderator.service.ProcessCommandExecutorTest" time="0.11"/>
+  <system-out><![CDATA[2026-03-15T21:30:29.849+04:00  INFO 38464 --- [    Test worker] c.c.t.service.ProcessCommandExecutor     : Launching Gemini CLI command=[/usr/bin/seq, 1, 5000] workingDirectory=/Users/camal/Documents/programming/projects/java projects/terminal-prompt-moderator
+2026-03-15T21:30:29.855+04:00  INFO 38464 --- [    Test worker] c.c.t.service.ProcessCommandExecutor     : Launching Gemini CLI command=[/bin/sleep, 2] workingDirectory=/Users/camal/Documents/programming/projects/java projects/terminal-prompt-moderator
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

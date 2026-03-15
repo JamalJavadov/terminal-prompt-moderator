@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.camal.terminalpromptmoderator.service.GeminiBatchServiceTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-03-15T17:30:29" hostname="CamaltekiMacBook-Pro.local" time="0.139">
+  <properties/>
+  <testcase name="providerRoutingBuildsGeminiCommandWithExplicitModel()" classname="com.camal.terminalpromptmoderator.service.GeminiBatchServiceTest" time="0.018"/>
+  <testcase name="providerRoutingBuildsCodexCommandWithExplicitModel()" classname="com.camal.terminalpromptmoderator.service.GeminiBatchServiceTest" time="0.014"/>
+  <testcase name="truncationPathIsHandled()" classname="com.camal.terminalpromptmoderator.service.GeminiBatchServiceTest" time="0.015"/>
+  <testcase name="secondPromptDoesNotStartBeforeFirstCompletes()" classname="com.camal.terminalpromptmoderator.service.GeminiBatchServiceTest" time="0.017"/>
+  <testcase name="timeoutPathIsHandled()" classname="com.camal.terminalpromptmoderator.service.GeminiBatchServiceTest" time="0.016"/>
+  <testcase name="existingAbsoluteDirectoryIsAcceptedWithoutRestriction()" classname="com.camal.terminalpromptmoderator.service.GeminiBatchServiceTest" time="0.012"/>
+  <testcase name="unknownBatchReturnsNotFound()" classname="com.camal.terminalpromptmoderator.service.GeminiBatchServiceTest" time="0.001"/>
+  <testcase name="perItemModelOverrideWorks()" classname="com.camal.terminalpromptmoderator.service.GeminiBatchServiceTest" time="0.013"/>
+  <testcase name="blankModelIsRejected()" classname="com.camal.terminalpromptmoderator.service.GeminiBatchServiceTest" time="0.0"/>
+  <testcase name="batchExecutesPromptsInSortedOrder()" classname="com.camal.terminalpromptmoderator.service.GeminiBatchServiceTest" time="0.013"/>
+  <testcase name="itemFailureStopsBatchAndSkipsRemainingItems()" classname="com.camal.terminalpromptmoderator.service.GeminiBatchServiceTest" time="0.016"/>
+  <testcase name="duplicateOrdersAreRejected()" classname="com.camal.terminalpromptmoderator.service.GeminiBatchServiceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
